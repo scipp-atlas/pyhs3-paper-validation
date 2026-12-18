@@ -1,0 +1,17 @@
+# Environment for section6_ba9d654.jsonl, fits_ba9d654.jsonl, batching/bench_batching_ba9d654.csv
+Host: UChicago AF JupyterHub server "pyhs3-bench" (image hub.opensciencegrid.org/usatlas/ml-platform-cpu:2026.11.4),
+      8 CPUs / 32 GiB guaranteed QoS (cgroup cpu.max 800000/100000, memory.max 34359738368)
+CPU:  AMD EPYC 7402 24-Core Processor (96 logical CPUs on the node)
+Runs: single-threaded, each process pinned to one core with taskset (HWW/bbyy/toy runs on core 0;
+      batching rerun and the two fits on core 2, concurrently with the HWW JAX compile on core 0),
+      OMP/OPENBLAS/MKL/NUMBA threads = 1, XLA single-threaded, JAX_PLATFORMS=cpu, clean env (env -i),
+      fresh PyTensor compiledir per run (cold compile), no compile_nll cache.
+Date: 2026-12-02 (UTC)
+Versions (pixi list): python 3.12.14, pyhs3 0.4.3.dev132+gba9d654a5 (git rev ba9d654), pytensor 3.3.2 (PyPI),
+      numpy 2.5.3, jax/jaxlib 0.10.2 (cpu), numba 0.67.0, iminuit 2.33.0, root 6.40.04
+Scripts: bench_workspace.py + run_section6.sh (one process per workspace x backend),
+      dedup_hww_modifiers.py (HWW repeated modifier names made unique; pyhs3 #252),
+      fit_once.py (iminuit migrad, strategy 0, analytic gradient), run_side_now.sh, batching/bench_batching.py
+Workspaces: bbyy /data/kratsg/WS-bbyy-non-resonant-non-param-isofix-unbinnedfix.json, analysis CombinedPdf_combData,
+      parameter_set default_values; HWW HEPData resource 3969484 (workspace-postFit_inclusive.json), analysis
+      combPdf_obsData, parameter_set SnSh_AllVars_Unconditional_obsData; toy pyhs3-benchmarks@06f7f71a inputs/.

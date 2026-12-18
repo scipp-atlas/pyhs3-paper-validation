@@ -1,0 +1,19 @@
+{
+  "title": "pyhs3-paper-validation: validation and benchmark inputs for the pyhs3 paper",
+  "description": "Inputs, scripts, and results behind the validation (ATLAS VH→WW* and HH→bbγγ likelihoods, comparison with pyhf) and performance sections of the paper describing pyhs3 v0.5.0, the Python implementation of the HEP Statistics Serialization Standard (HS³) version 0.2.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Stark, Giordon",
+      "affiliation": "Santa Cruz Institute for Particle Physics, University of California, Santa Cruz"
+    }
+  ],
+  "keywords": ["HS3", "pyhs3", "statistical models", "likelihood", "high-energy physics"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/scipp-atlas/pyhs3", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.17182/hepdata.157861.v1/r1", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.17182/hepdata.160696.v2/r1", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.17182/hepdata.89408.v3/r2", "relation": "references", "scheme": "doi"}
+  ]
+}

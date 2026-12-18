@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these scripts or results, please cite them as below."
+title: "pyhs3-paper-validation: validation and benchmark inputs for the pyhs3 paper"
+type: software
+authors:
+  - family-names: Stark
+    given-names: Giordon
+    affiliation: "Santa Cruz Institute for Particle Physics, University of California, Santa Cruz"
+repository-code: "https://github.com/scipp-atlas/pyhs3-paper-validation"
+license: Apache-2.0
+version: "1.0.0"
+keywords:
+  - HS3
+  - pyhs3
+  - statistical models
+  - likelihood
+  - high-energy physics
+references:
+  - type: software
+    title: pyhs3
+    version: "0.5.0"
+    repository-code: "https://github.com/scipp-atlas/pyhs3"

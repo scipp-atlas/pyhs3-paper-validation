@@ -1,0 +1,21 @@
+pyhf 0.7.6 pyhs3 0.4.3.dev51+g604d955e9
+
+== uncorrelated: pyhf par_names=['mu', 'uncorr_bkguncrt[0]', 'uncorr_bkguncrt[1]']
+pars=[0.1, 0.1, 0.1] pyhf_logpdf=-597.850319440506 pyhs3_logpdf=-597.850319440506 absdiff=1.137e-13
+pars=[0.1, 0.1, 1.0] pyhf_logpdf=-464.932411502872 pyhs3_logpdf=-464.932411502872 absdiff=5.684e-14
+pars=[0.1, 1.0, 0.1] pyhf_logpdf=-145.572646924667 pyhs3_logpdf=-145.572646924667 absdiff=5.684e-14
+pars=[0.1, 1.0, 1.0] pyhf_logpdf=-12.6547389870331 pyhs3_logpdf=-12.654738987033 absdiff=9.237e-14
+pars=[1.0, 0.1, 0.1] pyhf_logpdf=-521.774295563882 pyhs3_logpdf=-521.774295563881 absdiff=2.274e-13
+pars=[1.0, 0.1, 1.0] pyhf_logpdf=-425.984570539714 pyhs3_logpdf=-425.984570539714 absdiff=5.684e-14
+pars=[1.0, 1.0, 0.1] pyhf_logpdf=-111.177352197325 pyhs3_logpdf=-111.177352197325 absdiff=4.263e-14
+pars=[1.0, 1.0, 1.0] pyhf_logpdf=-15.3876271731573 pyhs3_logpdf=-15.3876271731573 absdiff=5.684e-14
+max |dlogpdf|=2.274e-13  max rel=7.299e-15
+
+== correlated: pyhf par_names=['correlated_bkg_uncertainty', 'mu']
+pars=[0.1, -1.0] pyhf_logpdf=-7.44867856392945 pyhs3_logpdf=-7.44867856392942 absdiff=3.730e-14
+pars=[0.1, 0.0] pyhf_logpdf=-6.91524607571886 pyhs3_logpdf=-6.91524607571882 absdiff=3.553e-14
+pars=[0.1, 1.0] pyhf_logpdf=-8.01796606208872 pyhs3_logpdf=-8.01796606208868 absdiff=3.908e-14
+pars=[1.0, -1.0] pyhf_logpdf=-9.84625002170985 pyhs3_logpdf=-9.84625002170986 absdiff=7.105e-15
+pars=[1.0, 0.0] pyhf_logpdf=-9.64813426184306 pyhs3_logpdf=-9.64813426184306 absdiff=0.000e+00
+pars=[1.0, 1.0] pyhf_logpdf=-10.2034124891058 pyhs3_logpdf=-10.2034124891058 absdiff=3.553e-15
+max |dlogpdf|=3.908e-14  max rel=5.138e-15

@@ -1,0 +1,27 @@
+[workspace]
+name = "pyhs3-paper-validation"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+cxx-compiler = "*"
+numpy = "*"
+matplotlib = "*"
+iminuit = "*"
+jax = "*"
+jaxlib = "*"
+pyhf = "*"
+
+[target.linux-64.dependencies]
+py-spy = "*"
+
+[pypi-dependencies]
+pyhs3 = "==0.5.0"
+
+[tasks]
+fetch = "python inputs/fetch_inputs.py"
+scan-inputs = "python hww/make_scan_inputs.py"
+figures = "python figures/plot_validation_scans.py scans figures"
+check-hww = { cmd = "python hww/check_hww_archived_point.py inputs/HWW_inclusive_hs3_02.json hww/hww_archived_fit_point.json", depends-on = ["fetch"] }
+pyhf-agreement = "python pyhf/pyhf_simplemodel_agreement.py"
