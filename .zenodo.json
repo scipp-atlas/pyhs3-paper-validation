@@ -37,8 +37,8 @@
             "relation": "isSupplementTo"
         },
         {
-            "scheme": "url",
-            "identifier": "https://github.com/scipp-atlas/pyhs3/tree/v0.5.0",
+            "scheme": "doi",
+            "identifier": "10.5281/zenodo.25366915",
             "relation": "references"
         },
         {

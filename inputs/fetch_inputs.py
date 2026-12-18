@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the public inputs of the validation and check their SHA-256 sums.
+"""Download the public inputs of the validation and check their content hashes.
 
 The HEPData files are too large to keep in this repository (the HH->bbyy
 workspace is 22 MB), so they are fetched from their DOI-registered sources.
@@ -12,43 +12,45 @@ Usage: python inputs/fetch_inputs.py
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# (local name, URL, sha256, source)
+# (local name, URL, content SHA-256 as computed by content_sha256, source)
 FILES = [
     (
         "HWW_inclusive_hs3_02.json",
         "https://www.hepdata.net/record/resource/3969484?view=true",
-        "4db7581f9ed3c97beb69f45f9613185cfab9b3341803d27cc12f7c2c22f1cb60",
+        "2c20bc443296e411e9f74cd3852bbf70b4068cc5f38c89f7cba76068d163f71e",
         "ATLAS VH->WW*, HEPData 10.17182/hepdata.157861.v1/r1",
     ),
     (
         "WS-bbyy-non-resonant-non-param.json",
         "https://www.hepdata.net/record/resource/4345316?view=true",
-        "7ae9402c1ded3296ecff6f3c83ee5120397c2bdd1a20197807c59048efbc973f",
+        "3728ed8c2e9216351c6bb800d8ac7fbd0c8c9d84cd274dd7c62d3c203692531c",
         "ATLAS HH->bbyy, HEPData 10.17182/hepdata.160696.v2/r1",
     ),
     (
         "WS-bbyy-non-resonant-non-param-isofix_muscan.json",
         "https://raw.githubusercontent.com/scipp-atlas/workspace-scripts/"
         "cb1e41e2ad8a690895db737c9f8b2a9005b4aff0/scans/WS-bbyy-non-resonant-non-param-isofix_muscan.json",
-        "942897b59457330a214853938194936c45c2c84d232d70b1c30ef1628d082a27",
+        "974fd06cd347ed828256bf8a520d6cb89ae7b99b07b853d8a1f5f50ab37be12a",
         "quickFit mu_HH scan with conditional best-fit snapshots, scipp-atlas/workspace-scripts@cb1e41e",
     ),
 ]
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def content_sha256(path: Path) -> str:
+    """SHA-256 of the JSON content in canonical form (sorted keys, no whitespace).
+
+    HEPData serves the same JSON with different formatting depending on the
+    request, so the raw bytes are not stable; the parsed content is.
+    """
+    canonical = json.dumps(json.loads(path.read_text()), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode()).hexdigest()
 
 
 def main() -> int:
@@ -56,8 +58,9 @@ def main() -> int:
         path = HERE / name
         if not path.exists():
             print(f"fetching {name} ({source})")
-            urllib.request.urlretrieve(url, path)
-        got = sha256(path)
+            # curl rather than urllib: HEPData refuses urllib's requests (HTTP 403).
+            subprocess.run(["curl", "-sSfL", "-o", str(path), url], check=True)
+        got = content_sha256(path)
         if got != expected:
             print(f"SHA-256 mismatch for {name}: expected {expected}, got {got}", file=sys.stderr)
             return 1

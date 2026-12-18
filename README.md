@@ -3,7 +3,8 @@
 [![DOI](https://zenodo.org/badge/1501392014.svg)](https://zenodo.org/badge/latestdoi/1501392014)
 
 Inputs, scripts, and results behind the validation and performance sections of
-the paper describing [pyhs3](https://github.com/scipp-atlas/pyhs3) v0.5.0, the
+the paper describing [pyhs3](https://github.com/scipp-atlas/pyhs3) v0.5.0
+([10.5281/zenodo.25366915](https://doi.org/10.5281/zenodo.25366915)), the
 Python implementation of the HEP Statistics Serialization Standard (HS³),
 version 0.2.
 
@@ -57,9 +58,11 @@ is `tests/test_hifa_sbottom.py` in pyhs3 v0.5.0.
 **Benchmarks** (Table 2, §6). Measured on 2026-12-02 on the UChicago ATLAS
 Analysis Facility, one core of an AMD EPYC 7402.
 
-- The measurements used pyhs3 commit ba9d654. Between that commit and v0.5.0
-  only the pre-commit and Dependabot configuration change; the package code is
-  identical.
+- The measurements used pyhs3 commit ba9d654. The only code change between
+  that commit and v0.5.0 is a check on generic expressions before SymPy
+  evaluates them (pyhs3 PR #451). It leaves every expression's result unchanged,
+  adds about 0.1 ms per distinct expression, and does not touch the VH→WW*
+  model, which has no expressions.
 - `benchmarks/results/environment_ba9d654.txt` lists the full environment and
   the run conditions.
 - `hww_c.pyspy.txt.gz` is the sampling profile of the VH→WW* C-backend compile.
@@ -71,7 +74,7 @@ Analysis Facility, one core of an AMD EPYC 7402.
 Requires [pixi](https://pixi.sh).
 
 ```bash
-pixi run fetch          # download the HEPData workspaces and check SHA-256
+pixi run fetch          # download the inputs and check their content hashes
 pixi run scan-inputs    # rebuild scans/mu{WH,ZH}_nlls.json from hww/reference/
 pixi run figures        # Figures 2 and 3 into figures/
 pixi run check-hww      # -2 ln L at the archived VH->WW* best-fit point
