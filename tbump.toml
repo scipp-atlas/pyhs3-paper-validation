@@ -1,0 +1,46 @@
+github_url = "https://github.com/scipp-atlas/pyhs3-paper-validation"
+
+[version]
+current = "1.0.0"
+
+regex = '''
+  (?P<major>\d+)
+  \.
+  (?P<minor>\d+)
+  \.
+  (?P<patch>\d+)
+  '''
+
+[git]
+message_template = "Bump version: 1.0.0 → {new_version}"
+tag_template = "v{new_version}"
+
+# Each [[file]] names an explicit search pattern: these files also carry the
+# pyhs3 version, which must never be bumped with this repository's version.
+[[file]]
+src = "tbump.toml"
+search = "Bump version: {current_version} → "
+
+[[file]]
+src = "CITATION.cff"
+search = 'title: "pyhs3-paper-validation: v{current_version}"'
+
+[[file]]
+src = "CITATION.cff"
+search = 'version: "{current_version}"'
+
+[[file]]
+src = "CITATION.cff"
+search = "pyhs3-paper-validation/releases/tag/v{current_version}"
+
+[[file]]
+src = ".zenodo.json"
+search = '"title": "scipp-atlas/pyhs3-paper-validation: v{current_version}"'
+
+[[file]]
+src = ".zenodo.json"
+search = '"version": "v{current_version}"'
+
+[[file]]
+src = ".zenodo.json"
+search = "pyhs3-paper-validation/tree/v{current_version}"

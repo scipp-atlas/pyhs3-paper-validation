@@ -4,14 +4,15 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64"]
 
 [dependencies]
-python = "3.12.*"
+# Versions as in benchmarks/results/environment_ba9d654.txt, where measured.
+python = "3.12.14.*"
 cxx-compiler = "*"
 curl = "*"
-numpy = "*"
+numpy = "2.5.3.*"
 matplotlib = "*"
-iminuit = "*"
-jax = "*"
-jaxlib = "*"
+iminuit = "2.33.0.*"
+jax = "0.10.2.*"
+jaxlib = "0.10.2.*"
 pyhf = "*"
 
 [target.linux-64.dependencies]
@@ -19,6 +20,8 @@ py-spy = "*"
 
 [pypi-dependencies]
 pyhs3 = "==0.5.0"
+# PyTensor as used for the measurements in benchmarks/results (environment_ba9d654.txt)
+pytensor = "==3.3.2"
 
 [tasks]
 fetch = "python inputs/fetch_inputs.py"
@@ -26,3 +29,16 @@ scan-inputs = "python hww/make_scan_inputs.py"
 figures = "python figures/plot_validation_scans.py scans figures"
 check-hww = { cmd = "python hww/check_hww_archived_point.py inputs/HWW_inclusive_hs3_02.json hww/hww_archived_fit_point.json", depends-on = ["fetch"] }
 pyhf-agreement = "python pyhf/pyhf_simplemodel_agreement.py"
+
+[feature.release.dependencies]
+python = "3.12.*"
+git = "*"
+
+[feature.release.pypi-dependencies]
+tbump = "*"
+
+[feature.release.tasks]
+bump = { cmd = "tbump", description = "Bump the version, commit, tag and push: pixi run -e release bump 1.0.1" }
+
+[environments]
+release = { features = ["release"], no-default-feature = true }

@@ -82,6 +82,18 @@ pixi run pyhf-agreement
 bash benchmarks/run_section6.sh   # Table 2; long-running, Linux (taskset)
 ```
 
+The environment in `pixi.lock` pins pyhs3 0.5.0 with the versions used for the
+measurements: Python 3.12.14, PyTensor 3.3.2, JAX 0.10.2, NumPy 2.5.3 and
+iminuit 2.33.0.
+
+## Releasing
+
+```bash
+pixi run -e release bump 1.0.1   # updates CITATION.cff and .zenodo.json, commits, tags v1.0.1, pushes
+```
+
+Then publish a GitHub release for the tag; Zenodo archives it.
+
 ## Citation
 
 See `CITATION.cff`. Each release is archived on Zenodo.
