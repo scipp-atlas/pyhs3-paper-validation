@@ -31,5 +31,6 @@ references:
     version: "0.5.0"
     repository-code: "https://github.com/scipp-atlas/pyhs3/releases/tag/v0.5.0"
     doi: 10.5281/zenodo.25366915
-# Zenodo archives each published GitHub release (metadata in .zenodo.json).
-# Add the concept DOI as `doi:` once v1.0.0 is archived.
+# Concept DOI: resolves to the latest release archived on Zenodo (metadata in
+# .zenodo.json); v1.0.0 is 10.5281/zenodo.25367450.
+doi: 10.5281/zenodo.25367449
