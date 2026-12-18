@@ -1,22 +1,26 @@
 cff-version: 1.2.0
-message: "If you use these scripts or results, please cite them as below."
-title: "pyhs3-paper-validation: validation and benchmark inputs for the pyhs3 paper"
+message: "If you use these scripts or results, please cite them using these metadata."
+title: "pyhs3-paper-validation: v1.0.0"
+abstract: "Inputs, scripts, and results behind the validation and performance sections of the paper describing pyhs3 v0.5.0, the Python implementation of the HEP Statistics Serialization Standard (HS3) version 0.2."
 type: software
 authors:
-  - family-names: Stark
-    given-names: Giordon
-    affiliation: "Santa Cruz Institute for Particle Physics, University of California, Santa Cruz"
-repository-code: "https://github.com/scipp-atlas/pyhs3-paper-validation"
+  - family-names: "Stark"
+    given-names: "Giordon"
+    orcid: "https://orcid.org/0000-0001-6616-3433"
+    affiliation: "Enrico Fermi Institute, University of Chicago"
 license: Apache-2.0
 version: "1.0.0"
+repository-code: "https://github.com/scipp-atlas/pyhs3-paper-validation/releases/tag/v1.0.0"
 keywords:
   - HS3
   - pyhs3
-  - statistical models
+  - statistics
   - likelihood
-  - high-energy physics
+  - validation
 references:
   - type: software
-    title: pyhs3
+    title: "pyhs3"
     version: "0.5.0"
-    repository-code: "https://github.com/scipp-atlas/pyhs3"
+    repository-code: "https://github.com/scipp-atlas/pyhs3/releases/tag/v0.5.0"
+# Zenodo archives each published GitHub release (metadata in .zenodo.json).
+# Add the concept DOI as `doi:` once v1.0.0 is archived.

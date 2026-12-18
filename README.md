@@ -1,5 +1,7 @@
 # pyhs3-paper-validation
 
+[![DOI](https://zenodo.org/badge/1501392014.svg)](https://zenodo.org/badge/latestdoi/1501392014)
+
 Inputs, scripts, and results behind the validation and performance sections of
 the paper describing [pyhs3](https://github.com/scipp-atlas/pyhs3) v0.5.0, the
 Python implementation of the HEP Statistics Serialization Standard (HS³),
