@@ -25,9 +25,7 @@ pytensor = "==3.3.2"
 
 [tasks]
 fetch = "python inputs/fetch_inputs.py"
-scan-inputs = "python hww/make_scan_inputs.py"
 figures = "python figures/plot_validation_scans.py scans figures"
-check-hww = { cmd = "python hww/check_hww_archived_point.py inputs/HWW_inclusive_hs3_02.json hww/hww_archived_fit_point.json", depends-on = ["fetch"] }
 pyhf-agreement = "python pyhf/pyhf_simplemodel_agreement.py"
 
 [feature.release.dependencies]

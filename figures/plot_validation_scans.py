@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Draw the three validation figures of the paper from the per-point scan JSONs.
+"""Draw the validation figure of the paper from the per-point scan JSON.
 
-Inputs (``[ {mus, qf_nlls, pyhs3_nlls, ...} ]``, one record per file):
-  muWH_nlls.json, muZH_nlls.json  reference = xRooFit, values are absolute -ln L
-                                  (built from the HS3 gallery bundle profiles,
-                                  data/hww_gallery_reference/)
+Input (``[ {mus, qf_nlls, pyhs3_nlls, ...} ]``, one record per file):
   bbyy_nlls.json                  reference = quickFit, values are absolute -ln L
                                   (pyhs3 lower by the constant N ln n_ch)
 
-Every figure uses the paper's convention (Section 5.1): each curve is shifted
+The figure uses the paper's convention (Section 5.1): each curve is shifted
 so its minimum is zero; the top panel shows 2 Delta ln L, the lower panel the
 residual Delta ln L(pyhs3) - Delta ln L(reference) in units of 1e-3.
-Points are drawn in order of mu; a mu value that appears twice (the mu_ZH = 1.5
-point the reference scan contains twice) keeps its lower-NLL occurrence on the
-curve; the other is drawn as an open marker, off the connecting line.
+Points are drawn in order of mu; a mu value that appears twice keeps its
+lower-NLL occurrence on the curve; the other is drawn as an open marker, off the connecting line.
 
 Usage: python plot_validation_scans.py DATA_DIR OUT_DIR
 """
@@ -33,8 +29,6 @@ from matplotlib import pyplot as plt
 
 FIGURES = [
     # file, output, x label, reference label, pyhs3 label, scale to -ln L
-    ("muWH_nlls.json", "muWH.pdf", r"$\mu_{WH}$", "xRooFit", r"pyhs3 + iminuit", 1.0),
-    ("muZH_nlls.json", "muZH.pdf", r"$\mu_{ZH}$", "xRooFit", r"pyhs3 + iminuit", 1.0),
     ("bbyy_nlls.json", "bbyy.pdf", r"$\mu_{HH}$", "quickFit", r"pyhs3 at quickFit best-fit points", 1.0),
 ]
 
