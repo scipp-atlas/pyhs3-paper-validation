@@ -1,8 +1,8 @@
 {
     "description": "Inputs, scripts, and results behind the validation section (ATLAS HH→bbγγ likelihood, comparison with pyhf) of the paper describing pyhs3 v0.5.0, the Python implementation of the HEP Statistics Serialization Standard (HS³) version 0.2, and the pyhs3 v0.5.0 benchmarks on the ATLAS HH→bbγγ and VH→WW* likelihoods tracked in scipp-atlas/pyhs3#456.",
     "license": "Apache-2.0",
-    "title": "scipp-atlas/pyhs3-paper-validation: v1.0.0",
-    "version": "v1.0.0",
+    "title": "scipp-atlas/pyhs3-paper-validation: v1.0.1",
+    "version": "v1.0.1",
     "upload_type": "software",
     "creators": [
         {
@@ -33,7 +33,7 @@
     "related_identifiers": [
         {
             "scheme": "url",
-            "identifier": "https://github.com/scipp-atlas/pyhs3-paper-validation/tree/v1.0.0",
+            "identifier": "https://github.com/scipp-atlas/pyhs3-paper-validation/tree/v1.0.1",
             "relation": "isSupplementTo"
         },
         {

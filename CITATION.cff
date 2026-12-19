@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these scripts or results, please cite them using these metadata."
-title: "pyhs3-paper-validation: v1.0.0"
+title: "pyhs3-paper-validation: v1.0.1"
 abstract: "Inputs, scripts, and results behind the validation section of the paper describing pyhs3 v0.5.0, the Python implementation of the HEP Statistics Serialization Standard (HS3) version 0.2, and the pyhs3 v0.5.0 benchmarks tracked in scipp-atlas/pyhs3#456."
 type: software
 authors:
@@ -17,8 +17,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-6568-9847"
     affiliation: "Brookhaven National Laboratory"
 license: Apache-2.0
-version: "1.0.0"
-repository-code: "https://github.com/scipp-atlas/pyhs3-paper-validation/releases/tag/v1.0.0"
+version: "1.0.1"
+repository-code: "https://github.com/scipp-atlas/pyhs3-paper-validation/releases/tag/v1.0.1"
 keywords:
   - HS3
   - pyhs3
